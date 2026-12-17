@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta · Control de ventas y gastos · Emanuel González × Gaastro</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<style>
+@font-face{font-family:'Objektiv';src:url('fonts/ObjektivMk1_Trial_Rg.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Objektiv';src:url('fonts/ObjektivMk1_Trial_Md.ttf') format('truetype');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Objektiv';src:url('fonts/ObjektivMk1_Trial_Bd.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Objektiv';src:url('fonts/ObjektivMk1_Trial_XBd.ttf') format('truetype');font-weight:800;font-display:swap}
+:root{--azul:#132BD6;--osc:#0d1f9c;--am:#F3CA40;--ne:#141414;--gr:#4d515c;--li:#dfe3ee;--cl:#f3f5fb}
+*{box-sizing:border-box;margin:0;padding:0}
+.ad>*,.pr>*,.app>*,.two>*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Objektiv',system-ui,-apple-system,Arial,sans-serif;color:var(--ne);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:20ch;text-wrap:balance}
+.lead{font-size:1.06rem;color:var(--gr);max-width:62ch;margin-top:18px}
+.btn{display:inline-block;font-weight:700;padding:14px 26px;border-radius:999px;background:var(--am);color:var(--ne)}
+.btn.o{background:none;border:2px solid rgba(255,255,255,.5);color:#fff;padding:12px 24px}
+.btn.b{background:var(--azul);color:#fff}
+nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--li)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+nav img{height:26px;display:block}nav .btn{padding:10px 20px;font-size:.92rem}
+.hero{background:var(--azul);color:#fff;padding:80px 0 0;overflow:hidden}
+.hero .pre{font-weight:500;color:rgba(255,255,255,.85);margin-bottom:18px}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:1;max-width:13ch}
+.hero .sub{font-size:1.12rem;max-width:56ch;margin:24px 0 30px;color:rgba(255,255,255,.88)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.vig{margin-top:22px;font-size:.92rem;color:rgba(255,255,255,.85)}.vig b{color:var(--am)}
+/* tablero */
+.tab{background:#fff;color:var(--ne);border-radius:16px 16px 0 0;margin-top:56px;padding:26px 28px 30px}
+.tab header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.tab header b{font-size:1.1rem}.tab header span{font-size:.82rem;color:var(--gr)}
+.k{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--li);border-radius:12px;overflow:hidden}
+.k div{padding:16px 18px;border-left:1px solid var(--li)}.k div:first-child{border-left:0}
+.k small{display:block;font-size:.82rem;color:var(--gr)}.k b{font-size:1.5rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k .u{background:var(--azul);color:#fff}.k .u small{color:rgba(255,255,255,.85)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px}
+.two h4{font-size:.95rem;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:104px 1fr 76px;gap:10px;align-items:center;font-size:.85rem;margin-bottom:9px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--azul)}.bar.g i{background:#8b97ea}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.gray{background:var(--cl)}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+.big b{display:block;font-size:clamp(2.2rem,5vw,3.3rem);font-weight:800;color:var(--azul);letter-spacing:-.03em;line-height:1.1}
+.big p{color:var(--gr);margin-top:8px}
+.obs{margin-top:48px;border-top:1px solid var(--li)}
+.obs div{display:grid;grid-template-columns:1fr 1.6fr;gap:30px;padding:22px 0;border-bottom:1px solid var(--li)}
+.obs h3{font-size:1.1rem}.obs p{color:var(--gr)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--li);border-radius:16px;padding:28px}
+.card h3{font-size:1.2rem;margin-bottom:6px}.card>p{color:var(--gr);font-size:.96rem;margin-bottom:20px}
+.scr{overflow-x:auto}
+.sheet{border-collapse:collapse;width:100%;font-size:.8rem;min-width:400px}
+.sheet th{background:var(--azul);color:#fff;text-align:left;font-weight:600;padding:8px 10px}
+.sheet td{border:1px solid var(--li);padding:8px 10px;white-space:nowrap}.sheet .n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet .a{background:#eef0fd;color:var(--osc)}
+.note{font-size:.82rem;color:var(--gr);margin-top:12px}
+.app{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.ph{display:flex;gap:18px;justify-content:center}
+.p{width:230px;border:8px solid var(--ne);border-radius:30px;background:#fff;color:var(--ne);padding:20px 15px;font-size:.8rem}
+.p:nth-child(2){margin-top:44px}
+.p h4{font-size:1rem;margin-bottom:14px}.p label{display:block;color:var(--gr);margin:10px 0 4px;font-size:.75rem}
+.p .f{border:1px solid var(--li);border-radius:8px;padding:9px 10px;font-weight:600}
+.p .f.x{font-size:1.25rem;font-weight:800}.p .s{background:var(--azul);color:#fff;text-align:center;border-radius:8px;padding:11px;font-weight:700;margin-top:16px}
+.p .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--li)}
+.p .al{background:#fff5d3;border-radius:8px;padding:10px;margin-top:12px}
+.dk{background:var(--ne);color:#fff}.dk .lead{color:rgba(255,255,255,.78)}
+.dk ul{list-style:none;margin-top:24px}.dk li{padding:12px 0;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.88)}.dk li b{color:#fff}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.pr .card{padding:34px;display:flex;flex-direction:column}
+.pr .card.z{border:2px solid var(--azul)}
+.pr .m{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 6px}.pr .m small{font-size:1rem;font-weight:500;letter-spacing:0}
+.pr .y{color:var(--gr);font-size:.94rem}
+.pr ul{list-style:none;margin:22px 0 26px;flex:1}.pr li{padding:8px 0 8px 22px;position:relative;font-size:.95rem}
+.pr li:before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;border-radius:2px;background:var(--azul)}
+.pr .btn{text-align:center}
+.t{width:100%;border-collapse:collapse;margin-top:30px;min-width:620px;font-size:.93rem}
+.t th,.t td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--li);font-variant-numeric:tabular-nums}
+.t th{font-weight:600;color:var(--gr)}.t th:first-child,.t td:first-child{text-align:left;font-weight:600}
+.c th,.c td{text-align:left}.c th{color:var(--ne)}.c td:first-child{width:36%}
+.st{list-style:none;margin-top:36px}
+.st li{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--li)}.st b{color:var(--azul)}.st span{color:var(--gr)}
+.yo{background:var(--azul);color:#fff}.yo .w{display:grid;grid-template-columns:220px 1fr;gap:50px;align-items:center}
+.yo img{width:100%;border-radius:16px;display:block}.yo p{margin-top:16px;max-width:60ch;color:rgba(255,255,255,.9)}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:36px}.inc h3{font-size:1.1rem;margin-bottom:10px}
+.inc ul{list-style:none}.inc li{padding:10px 0;border-top:1px solid var(--li);color:var(--gr);font-size:.95rem}
+.fin{text-align:center}.fin h2{margin:0 auto}.fin .lead{margin:18px auto 28px}
+footer{background:var(--ne);color:rgba(255,255,255,.75);padding:34px 0;font-size:.88rem}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}footer img{height:24px}
+@media(max-width:860px){section{padding:64px 0}.hero{padding-top:56px}.k{grid-template-columns:1fr 1fr}.k div:nth-child(3){border-left:0}.k div:nth-child(n+3){border-top:1px solid var(--li)}.k b{font-size:1.2rem}
+.two,.big,.ad,.app,.pr,.inc,.yo .w{grid-template-columns:1fr}.two{gap:22px}.obs div,.st li{grid-template-columns:1fr;gap:6px}.tab{padding:20px 16px}.yo img{max-width:200px}.pr .card,.card{padding:24px}}
+@media(max-width:520px){.t,.sheet{min-width:0}.t{font-size:.74rem}.t th,.t td{padding:11px 5px}.sheet{font-size:.64rem}.sheet th,.sheet td{padding:7px 5px}.ph{flex-direction:column;align-items:center}.p{width:270px}.p:nth-child(2){margin-top:0}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="https://gaastro.mx"><img src="img/logo-azul.png" alt="Gaastro"></a><a class="btn" href="#inversion">ver inversión</a></div></nav>
+
+<div class="hero"><div class="w">
+<p class="pre">Propuesta para Emanuel González, diciembre 2026</p>
+<h1>tu mes completo, en una sola pantalla.</h1>
+<p class="sub">Nos pediste un formato más simple, más visual y que se entienda mejor. Vamos a convertir tu Excel de compras, gastos y tarjetas en una herramienta que se llena en minutos y te dice cuánto ganaste.</p>
+<div class="cta"><a class="btn" href="#inversion">ver las dos opciones</a><a class="btn o" href="#hoy">leer todo primero</a></div>
+<p class="vig">Propuesta válida hasta el <b>15 de enero de 2027</b></p>
+<div class="tab" role="img" aria-label="Ejemplo de tablero mensual con ventas, costo, gastos y utilidad">
+<header><b>Resumen del mes</b><span>Ejemplo ilustrativo, no son tus cifras</span></header>
+<div class="k"><div><small>Ventas</small><b>$480,000</b></div><div><small>Costo, 31.0%</small><b>$148,800</b></div><div><small>Gastos y comisiones, 45.1%</small><b>$216,260</b></div><div class="u"><small>Utilidad, 23.9%</small><b>$114,940</b></div></div>
+<div class="two">
+<div><h4>En qué se fue el costo</h4>
+<div class="bar"><span>Carnes</span><i style="width:100%"></i><span>$52,100</span></div>
+<div class="bar"><span>Bebidas</span><i style="width:60.7%"></i><span>$31,600</span></div>
+<div class="bar"><span>Súper</span><i style="width:54.5%"></i><span>$28,400</span></div>
+<div class="bar"><span>Verdura</span><i style="width:39%"></i><span>$20,300</span></div>
+<div class="bar"><span>Otros</span><i style="width:31.5%"></i><span>$16,400</span></div></div>
+<div><h4>En qué se fue el gasto</h4>
+<div class="bar g"><span>Nómina</span><i style="width:100%"></i><span>$118,000</span></div>
+<div class="bar g"><span>Renta</span><i style="width:30.5%"></i><span>$36,000</span></div>
+<div class="bar g"><span>Servicios</span><i style="width:18.1%"></i><span>$21,400</span></div>
+<div class="bar g"><span>Operación</span><i style="width:13.9%"></i><span>$16,400</span></div>
+<div class="bar g"><span>Impuestos</span><i style="width:12.4%"></i><span>$14,600</span></div>
+<div class="bar g"><span>Comisiones</span><i style="width:8.4%"></i><span>$9,860</span></div></div>
+</div></div>
+</div></div>
+
+<section id="hoy"><div class="w">
+<h2>esto encontramos en tu Excel de octubre.</h2>
+<p class="lead">Lo revisamos celda por celda. La información que necesitas ya está ahí, el problema es la forma en que está acomodada.</p>
+<div class="big">
+<div><b>52</b><p>columnas para capturar, una por proveedor o gasto. En octubre, 17 no tuvieron un solo movimiento.</p></div>
+<div><b>98</b><p>casillas con dato, de 1,612 disponibles. Lo demás es espacio vacío que hay que recorrer de lado a lado.</p></div>
+<div><b>48</b><p>celdas con error en el resumen de abajo, justo donde deberían verse tus promedios, costo y utilidad.</p></div>
+</div>
+<div class="obs">
+<div><h3>el porcentaje de utilidad mezcla dos bases.</h3><p>La utilidad se calcula con lo que depositan las tarjetas, pero el porcentaje se divide entre las ventas totales escritas a mano. Así, el número no te dice cuánto te queda.</p></div>
+<div><h3>el efectivo vive en otro lado.</h3><p>Los ingresos y gastos en efectivo están en Soft Restaurant y las tarjetas en el Excel. Para ver el mes completo hay que juntar los dos por tu cuenta.</p></div>
+<div><h3>cada mes se arregla a mano.</h3><p>La tabla de American Express, por ejemplo, todavía trae fechas de julio de 2025. Copiar el archivo del mes anterior arrastra estos detalles.</p></div>
+</div>
+</div></section>
+
+<section class="gray"><div class="w">
+<h2>capturas una vez, lo demás se calcula solo.</h2>
+<p class="lead">En lugar de buscar la columna correcta, agregas un renglón: fecha, proveedor y monto. El formato ya sabe si es costo o gasto y lo manda a su lugar.</p>
+<div class="ad">
+<div class="card"><h3>compras y gastos en una lista.</h3><p>Lo azul se llena solo. ¿Proveedor nuevo? Lo agregas al catálogo, sin insertar columnas.</p>
+<div class="scr"><table class="sheet"><tr><th>Fecha</th><th>Proveedor</th><th>Monto</th><th>Tipo</th><th>Categoría</th></tr>
+<tr><td>03 ene</td><td>Carnicería</td><td class="n">$7,180</td><td class="a">Costo</td><td class="a">Carnes</td></tr>
+<tr><td>03 ene</td><td>Panadería</td><td class="n">$1,240</td><td class="a">Costo</td><td class="a">Pan</td></tr>
+<tr><td>05 ene</td><td>Nómina</td><td class="n">$16,500</td><td class="a">Gasto</td><td class="a">Nómina</td></tr>
+<tr><td>05 ene</td><td>Papelería</td><td class="n">$385</td><td class="a">Gasto</td><td class="a">Operación</td></tr></table></div><p class="note">Datos de ejemplo.</p></div>
+<div class="card"><h3>ventas y comisiones al día.</h3><p>Capturas la venta por forma de pago y ves lo que debe caer en tu cuenta, con tu comisión y su IVA.</p>
+<div class="scr"><table class="sheet"><tr><th>Fecha</th><th>Tarjeta</th><th>Efectivo</th><th>Comisión</th><th>En cuenta</th></tr>
+<tr><td>03 ene</td><td class="n">$15,000</td><td class="n">$6,200</td><td class="n a">$435</td><td class="n a">$14,565</td></tr>
+<tr><td>04 ene</td><td class="n">$28,000</td><td class="n">$9,400</td><td class="n a">$812</td><td class="n a">$27,188</td></tr>
+<tr><td>05 ene</td><td class="n">$6,000</td><td class="n">$3,100</td><td class="n a">$174</td><td class="n a">$5,826</td></tr>
+<tr><td>07 ene</td><td class="n">$5,000</td><td class="n">$2,750</td><td class="n a">$145</td><td class="n a">$4,855</td></tr></table></div><p class="note">Datos de ejemplo, con comisión de 2.5% más IVA como la de tu formato.</p></div>
+</div>
+</div></section>
+
+<section class="dk"><div class="w app">
+<div><h2>y si lo quieres en el celular, te hacemos tu app.</h2>
+<p class="lead">El mismo control, en línea. Se abre desde el navegador del celular o la computadora, y puedes guardarla en tu pantalla de inicio.</p>
+<ul><li><b>Captura al momento</b>, con foto del ticket o la factura.</li>
+<li><b>Hasta 3 usuarios</b>: quien captura registra, y tú ves la utilidad.</li>
+<li><b>Carga el reporte de Soft Restaurant</b> exportado a Excel, sin teclear las ventas otra vez.</li>
+<li><b>Avisos</b> cuando una categoría rebasa el tope que tú definas.</li>
+<li><b>Cierre de mes</b> con candado, para que nadie mueva lo que ya revisaste.</li></ul></div>
+<div class="ph" role="img" aria-label="Ejemplo de dos pantallas de la app">
+<div class="p"><h4>Nuevo gasto</h4><label>Monto</label><div class="f x">$1,240.00</div><label>Proveedor</label><div class="f">Panadería</div><label>Se registra como</label><div class="f" style="background:#eef0fd;border-color:#eef0fd">Costo, pan</div><label>Comprobante</label><div class="f">1 foto agregada</div><div class="s">Guardar</div></div>
+<div class="p"><h4>Enero, al día 15</h4><div class="r"><span>Ventas</span><b>$231,000</b></div><div class="r"><span>Costo</span><b>$73,900</b></div><div class="r"><span>Gastos</span><b>$98,200</b></div><div class="r"><span>Comisiones</span><b>$4,700</b></div><div class="r"><span>Utilidad</span><b style="color:var(--azul)">$54,200</b></div><div class="al"><b>Súper</b> ya va en 92% de su tope del mes.</div></div>
+</div></div></section>
+
+<section id="inversion"><div class="w">
+<h2>elige tu opción.</h2>
+<p class="lead">Precio fijo, en dos pagos iguales: 50% para arrancar y 50% contra entrega.</p>
+<div class="pr">
+<div class="card"><h3>1. Excel automatizado.</h3><p class="y">Para seguir trabajando en Excel, pero sin pelearte con él.</p><div class="m">$5,000 <small>+ IVA</small></div><p class="y">2 pagos de $2,500 + IVA. Entrega en 2 semanas.</p>
+<ul><li>Captura en lista con menús desplegables</li><li>Catálogo de proveedores que clasifica solo costo y gasto</li><li>Ventas diarias: tarjeta, American Express y efectivo</li><li>Comisiones e IVA calculados con tu tasa</li><li>Tablero del mes con gráficas, costo, gasto y utilidad real</li><li>Comparativo de los 12 meses de 2027</li><li>Tu octubre 2026 ya cargado, para que compares</li><li>Una videollamada de entrega y una ronda de ajustes</li></ul>
+<a class="btn b" href="https://wa.me/524421374663?text=Hola%20Alonso%2C%20soy%20Emanuel%20Gonz%C3%A1lez.%20Quiero%20arrancar%20con%20la%20opci%C3%B3n%201%2C%20el%20Excel%20automatizado.">quiero el Excel</a></div>
+<div class="card z"><h3>2. App a tu medida.</h3><p class="y">Para capturar y consultar desde donde estés.</p><div class="m">$15,000 <small>+ IVA</small></div><p class="y">2 pagos de $7,500 + IVA. Entrega en 6 semanas.</p>
+<ul><li>Todo el control de la opción 1, ahora en línea</li><li>Funciona en celular y computadora</li><li>Hasta 3 usuarios con permisos distintos</li><li>Foto del comprobante en cada gasto</li><li>Carga del reporte de Soft Restaurant</li><li>Avisos de tope por categoría y cierre de mes</li><li>Descarga a Excel y PDF para tu contador</li><li>Hospedaje y soporte incluidos el primer año</li><li>Dos videollamadas de capacitación y dos rondas de ajustes</li></ul>
+<a class="btn b" href="https://wa.me/524421374663?text=Hola%20Alonso%2C%20soy%20Emanuel%20Gonz%C3%A1lez.%20Quiero%20arrancar%20con%20la%20opci%C3%B3n%202%2C%20la%20app%20a%20mi%20medida.">quiero la app</a></div>
+</div>
+<div class="scr"><table class="t"><tr><th>Opción</th><th>Subtotal</th><th>IVA 16%</th><th>Total</th><th>Cada pago, con IVA</th></tr>
+<tr><td>1. Excel automatizado</td><td>$5,000</td><td>$800</td><td>$5,800</td><td>$2,900</td></tr>
+<tr><td>2. App a tu medida</td><td>$15,000</td><td>$2,400</td><td>$17,400</td><td>$8,700</td></tr></table></div>
+<p class="note">Precios en pesos mexicanos. Se elige una de las dos opciones.</p>
+</div></section>
+
+<section class="gray"><div class="w">
+<h2>¿cuál te conviene?</h2>
+<div class="scr"><table class="t c"><tr><th></th><th>Excel automatizado</th><th>App a tu medida</th></tr>
+<tr><td>Quién captura</td><td>Una persona, en su computadora</td><td>Hasta 3 personas, donde estén</td></tr>
+<tr><td>Ventas de Soft Restaurant</td><td>Escribes los totales del día</td><td>Subes el reporte exportado</td></tr>
+<tr><td>Comprobantes</td><td>Los guardas aparte</td><td>Foto en cada movimiento</td></tr>
+<tr><td>Respaldo</td><td>Tú cuidas el archivo</td><td>En línea, con acceso por usuario</td></tr>
+<tr><td>Costo después de la entrega</td><td>Ninguno</td><td>Mensualidad fija a partir del segundo año</td></tr></table></div>
+</div></section>
+
+<section><div class="w">
+<h2>así trabajamos.</h2>
+<ul class="st">
+<li><b>1. Arranque</b><span>Confirmas tu opción, se realiza el primer pago y te pedimos tu lista de proveedores, tu comisión bancaria y un reporte de ventas de ejemplo.</span></li>
+<li><b>2. Orden</b><span>Agrupamos tus 52 columnas en categorías claras y las validas antes de que construyamos.</span></li>
+<li><b>3. Construcción</b><span>Armamos tu herramienta y la probamos con tu octubre 2026, para confirmar que los totales cuadren.</span></li>
+<li><b>4. Entrega</b><span>Te enseñamos a usarla en videollamada, hacemos los ajustes incluidos y se liquida el segundo pago.</span></li>
+</ul>
+<p class="note">Hacemos pausa de fin de año del 19 de diciembre al 4 de enero. Los proyectos arrancan a partir del 5 de enero de 2027, y los plazos corren desde que recibimos el primer pago y tu información completa.</p>
+</div></section>
+
+<section class="yo"><div class="w"><img src="img/alonso.jpg" alt="Alonso Herrera, fundador de Gaastro"><div>
+<h2>hecho por alguien que ha llevado restaurantes.</h2>
+<p>Soy Alonso Herrera, chef, administrador y fundador de Gaastro. Fui director de operaciones y compras de 10 unidades de negocio, así que conozco este Excel: el que empieza con diez columnas y un día ya tiene cincuenta.</p>
+<p>Por eso tu herramienta va a estar pensada para el ritmo de un restaurante: que capturar sea rápido y que el resultado se entienda a la primera.</p></div></div></section>
+
+<section><div class="w">
+<h2>qué incluye y qué no.</h2>
+<div class="inc"><div><h3>Incluye</h3><ul><li>Diseño y construcción para un restaurante.</li><li>Carga de tu catálogo de proveedores y de octubre 2026.</li><li>Capacitación y rondas de ajustes según tu opción.</li><li>Confidencialidad: tus números no se comparten con nadie.</li></ul></div>
+<div><h3>No incluye</h3><ul><li>Conexión directa con Soft Restaurant o con tu banco. La app lee el reporte que exportes, siempre que tu versión lo permita.</li><li>Inventarios, recetas, punto de venta, facturación ni contabilidad fiscal.</li><li>Captura diaria de tus movimientos ni carga de otros meses anteriores.</li><li>Publicación en App Store o Google Play.</li><li>Sucursales, usuarios o funciones adicionales, que se cotizan aparte.</li></ul></div></div>
+<p class="note">En la app, la mensualidad de hospedaje y soporte del segundo año se acuerda contigo por escrito antes de que termine el primero.</p>
+</div></section>
+
+<section class="gray fin"><div class="w"><h2>¿arrancamos, Emanuel?</h2><p class="lead">Dime qué opción prefieres y apartamos tu lugar para enero. La propuesta es válida hasta el 15 de enero de 2027.</p>
+<a class="btn b" href="https://wa.me/524421374663?text=Hola%20Alonso%2C%20soy%20Emanuel%20Gonz%C3%A1lez.%20Ya%20vi%20la%20propuesta%20y%20quiero%20platicar%20de%20mi%20formato.">escribir por WhatsApp</a></div></section>
+<footer><div class="w"><img src="img/logo-blanco.png" alt="Gaastro"><span>alonso@gaastro.mx</span><span>www.gaastro.mx</span></div></footer>
+</body></html>
