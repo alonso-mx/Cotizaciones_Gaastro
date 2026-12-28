@@ -147,6 +147,9 @@
     }
     .crm-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
     .crm-count { font-size: 0.77rem; color: var(--sub); }
+    .avisos { background: rgba(243,202,64,0.12); color: var(--amarillo); border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.82rem; line-height: 1.6; margin-bottom: 1rem; }
+    .pago { color: var(--sub2); font-size: 0.76rem; margin-top: 0.6rem; line-height: 1.5; }
+    [hidden] { display: none !important; }
     .crm-table-wrap { overflow-x: auto; }
     table {
       width: 100%; border-collapse: collapse;
@@ -230,69 +233,42 @@
 
     <hr class="sep">
     <div class="sec-label">Menu</div>
-    <div class="field">
-      <label>Tipo de establecimiento</label>
-      <select id="tipo" onchange="calc()">
-        <option value="1.00">Restaurante tradicional / Cafe</option>
-        <option value="1.25">Fast food / QSR</option>
-        <option value="1.30">Alitas / Salsas multiples</option>
-        <option value="1.40">Poke / Bowl / Build-your-own</option>
-        <option value="1.50">Pasteleria / Fine dining</option>
-        <option value="1.80">Multi-concepto (2+ marcas)</option>
-      </select>
-    </div>
-    <div class="row-2">
-      <div class="field">
-        <label>Platillos</label>
-        <input type="number" id="platillos" min="0" placeholder="0" oninput="calc()">
-      </div>
-      <div class="field">
-        <label>Bebidas</label>
-        <input type="number" id="bebidas" min="0" placeholder="0" oninput="calc()">
-      </div>
-    </div>
-    <div class="field">
-      <label>Modificadores / variantes</label>
-      <input type="number" id="mods" min="0" placeholder="0" oninput="calc()">
-    </div>
+    <div class="field"><label for="tipo">Tipo de restaurante</label><select id="tipo" onchange="calc()"><option value="mesa">Servicio en mesa</option><option value="dark">Dark kitchen</option><option value="pick">Pick & go</option><option value="buffet">Buffet (+15%)</option><option value="armelo">Ármelo usted mismo (+20%)</option><option value="otro">Otro: comedor, catering (sin ajuste)</option></select></div>
+    <div class="field" id="marcas-f" hidden><label for="marcas">Marcas que opera</label><select id="marcas" onchange="calc()"><option value="1">1 marca</option><option value="2">2 marcas (+40%)</option><option value="3">3 marcas (+80%)</option></select></div>
+    <div class="row-2"><div class="field"><label for="cocina">Cocina</label><select id="cocina" onchange="calc()"><optgroup label="Sencilla, sin ajuste"><option value="1">Desayunos y brunch</option><option value="1">Cafetería</option><option value="1">Ensaladas y saludable</option><option value="1">Jugos y smoothies</option><option value="1">Snacks</option></optgroup><optgroup label="Media, +5%"><option value="2">Americano y hamburguesas</option><option value="2">Alitas y boneless</option><option value="2">Pizzas</option><option value="2">Tacos y antojitos</option><option value="2">Cortes y parrilla</option><option value="2">Pollos</option><option value="2">Italiano, pasta seca</option><option value="2">Cocteles y aguachiles</option></optgroup><optgroup label="Compleja, +10%"><option value="3">Mexicano tradicional</option><option value="3">Italiano, pasta fresca</option><option value="3">Pescados y mariscos</option><option value="3">Sushi y japonés</option><option value="3">Chino</option><option value="3">Árabe y mediterráneo</option><option value="3">Español</option><option value="3">Otro</option></optgroup><optgroup label="Muy compleja, +15%"><option value="4">Autor o fusión</option><option value="4">Alta cocina</option><option value="4">Tailandés</option><option value="4">Indio</option><option value="4">Coreano</option><option value="4">Ramen</option><option value="4">Panadería</option><option value="4">Pastelería y repostería</option></optgroup></select></div>
+    <div class="field"><label for="cocina2">Segunda cocina</label><select id="cocina2" onchange="calc()"><option value="0">Ninguna</option><optgroup label="Sencilla, sin ajuste"><option value="1">Desayunos y brunch</option><option value="1">Cafetería</option><option value="1">Ensaladas y saludable</option><option value="1">Jugos y smoothies</option><option value="1">Snacks</option></optgroup><optgroup label="Media, +5%"><option value="2">Americano y hamburguesas</option><option value="2">Alitas y boneless</option><option value="2">Pizzas</option><option value="2">Tacos y antojitos</option><option value="2">Cortes y parrilla</option><option value="2">Pollos</option><option value="2">Italiano, pasta seca</option><option value="2">Cocteles y aguachiles</option></optgroup><optgroup label="Compleja, +10%"><option value="3">Mexicano tradicional</option><option value="3">Italiano, pasta fresca</option><option value="3">Pescados y mariscos</option><option value="3">Sushi y japonés</option><option value="3">Chino</option><option value="3">Árabe y mediterráneo</option><option value="3">Español</option><option value="3">Otro</option></optgroup><optgroup label="Muy compleja, +15%"><option value="4">Autor o fusión</option><option value="4">Alta cocina</option><option value="4">Tailandés</option><option value="4">Indio</option><option value="4">Coreano</option><option value="4">Ramen</option><option value="4">Panadería</option><option value="4">Pastelería y repostería</option></optgroup></select></div></div>
+    <div class="row-2"><div class="field"><label for="platillos">Platillos</label><input type="number" id="platillos" min="0" placeholder="0" oninput="calc()"></div><div class="field"><label for="preparadas">Bebidas preparadas</label><input type="number" id="preparadas" min="0" placeholder="0" oninput="calc()"></div></div>
+    <div class="row-2"><div class="field"><label for="destilados">Destilados</label><input type="number" id="destilados" min="0" placeholder="0" oninput="calc()"></div><div class="field"><label for="puestas">Bebidas de reventa</label><input type="number" id="puestas" min="0" placeholder="0" oninput="calc()"></div></div>
+    <div class="row-2"><div class="field"><label for="extras">Extras</label><input type="number" id="extras" min="0" placeholder="0" oninput="calc()"></div><div class="field"><label for="tamanos">Tamaños adicionales</label><input type="number" id="tamanos" min="0" placeholder="0" oninput="calc()"></div></div>
 
     <hr class="sep">
     <div class="sec-label">Ajustes de precio</div>
     <div class="checks">
-      <label class="check-item">
-        <input type="checkbox" id="sinInfo" onchange="calc()">
-        Sin informacion previa escrita (+20%)
-      </label>
-      <label class="check-item">
-        <input type="checkbox" id="urgencia" onchange="calc()">
-        Urgencia express — menos de 21 dias (+25%)
-      </label>
+      <label class="check-item"><input type="checkbox" id="foto" checked onchange="calc()"> Foto de catálogo en el paquete 2</label>
+      <label class="check-item"><input type="checkbox" id="urgencia" onchange="calc()"> Urgente, menos de mes y medio (+30%)</label>
     </div>
     <div class="suc-row">
-      <label>Sucursales adicionales</label>
+      <label for="sucursales">Sucursales adicionales</label>
       <input type="number" id="sucursales" min="0" placeholder="0" oninput="calc()">
-      <span class="suc-hint">+35% c/u</span>
+      <span class="suc-hint">+50% c/u, paq. 2 y 3</span>
     </div>
   </div>
 
   <div class="results">
     <div class="scope-bar">
-      <div class="sc">Platillos: <strong id="s-p">0</strong></div>
+      <div class="sc">Platillos cobrados: <strong id="s-p">0</strong></div>
       <div class="sc">Bebidas: <strong id="s-b">0</strong></div>
-      <div class="sc">Mods: <strong id="s-m">0</strong></div>
-      <div class="sc">Subrecetas: <strong id="s-sr">0</strong></div>
+      <div class="sc">Extras y tamaños: <strong id="s-m">0</strong></div>
       <span class="mult-chip" id="mult-chip"></span>
-      <div class="sc-total">Total recetas: <span id="s-total">0</span></div>
+      <div class="sc-total">Días de visita: <span id="s-total">0</span></div>
     </div>
+
+    <div class="avisos" id="avisos" hidden></div>
 
     <div class="paq-row">
       <div class="paq">
-        <div class="paq-label">Paquete 1</div>
-        <ul class="paq-items">
-          <li>Costeo completo</li>
-          <li>Recetario estandarizado</li>
-          <li>100% remoto</li>
-        </ul>
+        <div class="paq-label">Paquete 1, recetario</div>
+        <ul class="paq-items"><li>Costeo en Cost.os</li><li>Recetario y precio sugerido</li><li>Capacitación, 100% remoto</li></ul>
         <div class="visit-chip" id="v1">100% remoto — sin visita</div>
         <hr class="paq-sep">
         <div class="paq-line"><span>Subtotal</span><span id="p1-s">—</span></div>
@@ -301,15 +277,12 @@
           <span class="paq-total-lbl">Total</span>
           <span class="paq-total-val" id="p1-t">—</span>
         </div>
+        <div class="pago" id="p1-a"></div>
       </div>
 
       <div class="paq hi">
-        <div class="paq-label">Paquete 2</div>
-        <ul class="paq-items">
-          <li>Costeo + Recetario</li>
-          <li>Fotografia fondo blanco</li>
-          <li>Visita al restaurante</li>
-        </ul>
+        <div class="paq-label">Paquete 2, estandarización</div>
+        <ul class="paq-items"><li>Todo lo del recetario</li><li>Pruebas en su cocina</li><li>Recetario operativo y reporte</li><li><span id="li-foto">Foto de catálogo</span></li></ul>
         <div class="visit-chip oculto" id="v2"></div>
         <hr class="paq-sep">
         <div class="paq-line"><span>Subtotal</span><span id="p2-s">—</span></div>
@@ -318,16 +291,12 @@
           <span class="paq-total-lbl">Total</span>
           <span class="paq-total-val" id="p2-t">—</span>
         </div>
+        <div class="pago" id="p2-a"></div>
       </div>
 
       <div class="paq">
-        <div class="paq-label">Paquete 3</div>
-        <ul class="paq-items">
-          <li>Costeo + Recetario</li>
-          <li>Fotografia profesional</li>
-          <li>Inventarios + Compras</li>
-          <li>g·OS configurado + 1 ano</li>
-        </ul>
+        <div class="paq-label">Paquete 3, fotografía y montaje</div>
+        <ul class="paq-items"><li>Todo lo de estandarización</li><li>Foto de catálogo y comercial</li><li>Manual de montaje</li><li>Guía de emplatado</li></ul>
         <div class="visit-chip oculto" id="v3"></div>
         <hr class="paq-sep">
         <div class="paq-line"><span>Subtotal</span><span id="p3-s">—</span></div>
@@ -336,11 +305,8 @@
           <span class="paq-total-lbl">Total</span>
           <span class="paq-total-val" id="p3-t">—</span>
         </div>
-        <div class="gos-tag">
-          g·OS Total incluido<br>
-          <strong>$11,988 de valor / ano</strong>
+        <div class="pago" id="p3-a"></div>
         </div>
-      </div>
     </div>
 
     <div class="actions">
@@ -383,30 +349,40 @@
 </div>
 
 <script>
+  // Mismas tarifas y reglas que gaastro.mx/cotizar-costeo (gaastro-web, netlify/functions/cotizador.js).
+  // Si cambias algo aquí, cámbialo también allá.
   var T = {
-    platillo:   375,
-    bebida:     190,
-    mod:        190,
-    fotoP2:     190,
-    fotoP3:     375,
-    gosSetup:   125,
-    visitaP2:  6000,
-    visitaP3: 13000,
-    minP1:     9500,
-    iva:        0.16,
-    hrsPlatP2:  0.5,
-    hrsPlatP3:  1.0,
-    hrsJornada: 6
+    platillo: 430, preparadas: 150, destilados: 120, puestas: 50, extras: 100, tamanos: 50,
+    fotoCatalogo: 220, fotoComercial: 575,
+    diaEstandarizacion: 1800, diaCompleto: 4000,
+    sinRecetas: 0.20, urgente: 0.30, sucursal: 0.50,
+    minPlatillos: 20, minRecetario: 11500, diasExtra: 1,
+    maxPlatillos: 80, maxSucursales: 3, pagoUnico: 15000, iva: 0.16,
+    tipo:   { mesa: 0, dark: 0, pick: 0, buffet: 0.15, armelo: 0.20, otro: 0 },
+    marcas: { 1: 0, 2: 0.40, 3: 0.80 },
+    nivel:  { 1: { sube: 0, ritmo: 15 }, 2: { sube: 0.05, ritmo: 12 }, 3: { sube: 0.10, ritmo: 10 }, 4: { sube: 0.15, ritmo: 10 } }
   };
+
+  // x: tipo, marcas, nivel, platillos, preparadas, destilados, puestas, extras, tamanos, sucursales (total), urgente, foto
+  function calcular(x) {
+    var n = Math.max(x.platillos, T.minPlatillos), nv = T.nivel[x.nivel];
+    var base = n * T.platillo + x.preparadas * T.preparadas + x.destilados * T.destilados + x.puestas * T.puestas + x.extras * T.extras + x.tamanos * T.tamanos;
+    var ajuste = T.tipo[x.tipo] + nv.sube + T.marcas[x.marcas];
+    var costeo = Math.max(base * (1 + T.sinRecetas) * (1 + ajuste), T.minRecetario);
+    var dias = Math.ceil(n / nv.ritmo) + T.diasExtra;
+    var suc = 1 + T.sucursal * (x.sucursales - 1), urg = x.urgente ? 1 + T.urgente : 1;
+    function paq(v) {
+      var s = Math.round(v * urg / 100) * 100, t = Math.round(s * (1 + T.iva)), unico = t < T.pagoUnico, a = unico ? t : Math.round(t * 0.6);
+      return { subtotal: s, iva: t - s, total: t, unico: unico, anticipo: a, saldo: t - a };
+    }
+    return { n: n, dias: dias, ajuste: ajuste,
+      p1: paq(costeo),
+      p2: paq((costeo + dias * T.diaEstandarizacion) * suc + (x.foto ? n * T.fotoCatalogo : 0)),
+      p3: paq((costeo + dias * T.diaCompleto) * suc + n * T.fotoComercial) };
+  }
 
   function gi(id)    { return document.getElementById(id); }
   function ni(id)    { return parseInt(gi(id).value) || 0; }
-  function fi(id)    { return parseFloat(gi(id).value) || 1; }
-
-  function fmtN(v) {
-    var r = Math.round(v / 100) * 100;
-    return '$' + r.toLocaleString('es-MX');
-  }
   function fmtE(v) {
     return '$' + Math.round(v).toLocaleString('es-MX');
   }
@@ -414,114 +390,68 @@
   var lastP1 = 0, lastP2 = 0, lastP3 = 0;
   var lastVP2 = '', lastVP3 = '';
 
-  function calc() {
-    var platillos  = ni('platillos');
-    var bebidas    = ni('bebidas');
-    var mods       = ni('mods');
-    var tipo       = fi('tipo');
-    var sucursales = ni('sucursales');
-    var sinInfo    = gi('sinInfo').checked;
-    var urgencia   = gi('urgencia').checked;
+  var ultimo = null;
 
-    var sub = Math.round(platillos * 1.5);
-    var tot = platillos + bebidas + mods + sub;
-    gi('s-p').textContent   = platillos;
-    gi('s-b').textContent   = bebidas;
-    gi('s-m').textContent   = mods;
-    gi('s-sr').textContent  = sub;
-    gi('s-total').textContent = tot;
+  function leer() {
+    var x = { tipo: gi('tipo').value, nivel: Math.max(ni('cocina'), ni('cocina2')), sucursales: 1 + Math.max(0, ni('sucursales')), urgente: gi('urgencia').checked, foto: gi('foto').checked };
+    x.marcas = x.tipo === 'dark' ? ni('marcas') : 1;
+    ['platillos','preparadas','destilados','puestas','extras','tamanos'].forEach(function(k) { x[k] = Math.max(0, ni(k)); });
+    return x;
+  }
+
+  function calc() {
+    var x = leer(), vacio = !x.platillos, q = vacio ? null : calcular(x), av = [];
+    ultimo = q;
+    gi('marcas-f').hidden = x.tipo !== 'dark';
+    gi('s-p').textContent = q ? q.n : 0;
+    gi('s-b').textContent = x.preparadas + x.destilados + x.puestas;
+    gi('s-m').textContent = x.extras + x.tamanos;
+    gi('s-total').textContent = q ? q.dias : 0;
+    gi('li-foto').textContent = x.foto ? 'Foto de catálogo' : 'Sin fotografía';
 
     var chip = gi('mult-chip');
-    if (tipo > 1.00) { chip.textContent = 'x' + tipo.toFixed(2) + ' por tipo'; chip.classList.add('on'); }
+    if (q && q.ajuste > 0) { chip.textContent = '+' + Math.round(q.ajuste * 100) + '% por tipo, cocina y marcas'; chip.classList.add('on'); }
     else chip.classList.remove('on');
 
-    var mf = 1;
-    if (sinInfo)  mf += 0.20;
-    if (urgencia) mf += 0.25;
-    mf += sucursales * 0.35;
-
-    var doc = (platillos * T.platillo + bebidas * T.bebida + mods * T.mod) * tipo * mf;
-    var p1  = Math.max(doc, T.minP1);
-    var p2  = p1 + platillos * T.fotoP2 + T.visitaP2;
-    var p3  = p1 + platillos * T.fotoP3 + platillos * T.gosSetup * tipo + T.visitaP3;
-
-    lastP1 = p1; lastP2 = p2; lastP3 = p3;
-
-    var vacio = platillos === 0 && bebidas === 0 && mods === 0;
-    if (vacio) {
-      ['p1','p2','p3'].forEach(function(id) {
-        gi(id + '-s').textContent = '—';
-        gi(id + '-i').textContent = '—';
-        gi(id + '-t').textContent = '—';
-      });
-      gi('v1').classList.remove('oculto');
-      gi('v1').textContent = '100% remoto — sin visita';
-      gi('v2').classList.add('oculto'); gi('v2').innerHTML = '';
-      gi('v3').classList.add('oculto'); gi('v3').innerHTML = '';
-      lastVP2 = ''; lastVP3 = '';
-      return;
+    if (q) {
+      if (x.platillos < T.minPlatillos) av.push('Tiene ' + x.platillos + ' platillos, se cobra el mínimo de ' + T.minPlatillos + '.');
+      if (x.platillos > T.maxPlatillos) av.push('Más de ' + T.maxPlatillos + ' platillos: la página lo manda a propuesta a la medida. Revisa el precio.');
+      if (x.sucursales > T.maxSucursales) av.push('Más de ' + T.maxSucursales + ' sucursales: la página lo manda a propuesta a la medida. Revisa el precio.');
+      if (x.tipo === 'otro') av.push('Tipo "otro" se cotiza sin ajuste. Revisa el precio.');
     }
+    gi('avisos').hidden = !av.length;
+    gi('avisos').innerHTML = av.map(esc).join('<br>');
 
-    renderPaq('p1', p1);
-    renderPaq('p2', p2);
-    renderPaq('p3', p3);
-
-    // Horas de documentacion en sitio (recetas + subrecetas por separado)
-    var hrsDoc = platillos * 1.0 + sub * 1.0 + bebidas * 0.5 + mods * 0.5;
-    var hrsPhotoP2 = platillos * T.hrsPlatP2;
-    var hrsPhotoP3 = platillos * T.hrsPlatP3;
-
-    var diasDocP2  = Math.ceil(hrsDoc / T.hrsJornada);
-    var diasFotoP2 = Math.max(1, Math.ceil(hrsPhotoP2 / T.hrsJornada));
-    var diasDocP3  = Math.ceil(hrsDoc / T.hrsJornada);
-    var diasFotoP3 = Math.max(1, Math.ceil(hrsPhotoP3 / T.hrsJornada));
-
-    // En Paq2 Val trabaja sola: doc + foto secuencial
-    // En Paq3 Alonso (foto) y Val (doc) trabajan en paralelo
-    var visitDiasP2 = diasDocP2 + diasFotoP2 + 1; // +1 traslado
-    var visitDiasP3 = Math.max(diasDocP3, diasFotoP3) + 1;
-
-    lastVP2 = 'Doc: ' + diasDocP2 + 'd · Foto: ' + diasFotoP2 + 'd · Traslado: 1d = ' + visitDiasP2 + ' dias';
-    lastVP3 = 'Doc: ' + diasDocP3 + 'd · Foto: ' + diasFotoP3 + 'd (paralelo) · Traslado: 1d = ' + visitDiasP3 + ' dias';
-
-    gi('v1').classList.remove('oculto');
-    gi('v1').textContent = '100% remoto — sin visita';
-
-    gi('v2').classList.remove('oculto');
-    gi('v2').innerHTML =
-      'Doc <span>' + diasDocP2 + 'd</span>' +
-      ' + Foto <span>' + diasFotoP2 + 'd</span>' +
-      ' + Traslado <span>1d</span>' +
-      ' = <span>' + visitDiasP2 + ' dias</span>';
-
-    gi('v3').classList.remove('oculto');
-    gi('v3').innerHTML =
-      'Doc <span>' + diasDocP3 + 'd</span>' +
-      ' + Foto <span>' + diasFotoP3 + 'd</span>' +
-      ' (paralelo) + Traslado <span>1d</span>' +
-      ' = <span>' + visitDiasP3 + ' dias</span>';
+    lastP1 = q ? q.p1.subtotal : 0; lastP2 = q ? q.p2.subtotal : 0; lastP3 = q ? q.p3.subtotal : 0;
+    lastVP2 = lastVP3 = q ? q.dias + ' dias de visita' : '';
+    ['p1','p2','p3'].forEach(function(id) {
+      var p = q && q[id];
+      gi(id + '-s').textContent = p ? fmtE(p.subtotal) : '—';
+      gi(id + '-i').textContent = p ? fmtE(p.iva) : '—';
+      gi(id + '-t').textContent = p ? fmtE(p.total) : '—';
+      gi(id + '-a').textContent = p ? pago(p) : '';
+    });
+    gi('v1').textContent = '100% remoto, sin visita';
+    ['v2','v3'].forEach(function(id) { gi(id).classList.toggle('oculto', !q); gi(id).textContent = q ? q.dias + ' días en su cocina, viáticos aparte' : ''; });
   }
 
-  function renderPaq(id, sub) {
-    var iva   = sub * T.iva;
-    var total = sub + iva;
-    gi(id + '-s').textContent = fmtN(sub);
-    gi(id + '-i').textContent = fmtN(iva);
-    gi(id + '-t').textContent = fmtN(total);
+  function pago(p) {
+    return p.unico ? 'Una sola exhibición al arranque' : '60% al arranque ' + fmtE(p.anticipo) + ', 40% al entregar ' + fmtE(p.saldo) + ', con IVA';
   }
+
+  function menuTexto(x) {
+    return [[x.platillos,'platillos'],[x.preparadas,'bebidas preparadas'],[x.destilados,'destilados'],[x.puestas,'bebidas de reventa'],[x.extras,'extras'],[x.tamanos,'tamaños']]
+      .filter(function(i) { return i[0] > 0; }).map(function(i) { return i[0] + ' ' + i[1]; }).join(', ');
+  }
+  function elegido(id) { return gi(id).options[gi(id).selectedIndex].text.replace(/ \(.*\)$/, ''); }
 
   function copiarClaude() {
     var cliente     = gi('cliente').value.trim()     || '[Cliente]';
     var restaurante = gi('restaurante').value.trim() || '[Restaurante]';
     var email       = gi('email').value.trim();
     var tel         = gi('tel').value.trim();
-    var platillos   = ni('platillos');
-    var bebidas     = ni('bebidas');
-    var mods        = ni('mods');
-
-    var alcance = platillos + ' platillos';
-    if (bebidas > 0) alcance += ' y ' + bebidas + ' bebidas';
-    if (mods    > 0) alcance += ' y ' + mods + ' modificadores';
+    if (!ultimo) { flash('Agrega platillos primero'); return; }
+    var x = leer();
 
     var contacto = '';
     if (email) contacto += '\nEmail: ' + email;
@@ -530,15 +460,20 @@
     var texto =
       'Vamos a hacer una nueva propuesta a nombre de ' + cliente +
       '\nRestaurante: ' + restaurante + contacto +
-      '\nPlatillos: ' + alcance +
-      '\nPaq 1: ' + fmtE(lastP1) +
-      '\nPaq 2: ' + fmtE(lastP2) +
-      '\nPaq 3: ' + fmtE(lastP3);
+      '\nTipo: ' + elegido('tipo') + (x.tipo === 'dark' ? ', ' + x.marcas + (x.marcas > 1 ? ' marcas' : ' marca') : '') +
+      '\nCocina: ' + elegido('cocina') + (ni('cocina2') ? ' y ' + elegido('cocina2') : '') +
+      '\nMenú: ' + menuTexto(x) +
+      (x.sucursales > 1 ? '\nSucursales: ' + x.sucursales : '') + (x.urgente ? '\nUrgente: menos de mes y medio' : '') +
+      '\nDías de visita: ' + ultimo.dias +
+      '\nPaq 1: ' + fmtE(lastP1) + ' + IVA. ' + pago(ultimo.p1) +
+      '\nPaq 2 ' + (x.foto ? 'con foto de catálogo' : 'sin fotografía') + ': ' + fmtE(lastP2) + ' + IVA. ' + pago(ultimo.p2) +
+      '\nPaq 3: ' + fmtE(lastP3) + ' + IVA. ' + pago(ultimo.p3);
 
     copiar(texto, 'Copiado para Claude');
   }
 
   function copiarPrecios() {
+    if (!ultimo) { flash('Agrega platillos primero'); return; }
     var texto =
       'Paq 1: ' + fmtE(lastP1) + ' + IVA = ' + fmtE(lastP1 * 1.16) +
       '\nPaq 2: ' + fmtE(lastP2) + ' + IVA = ' + fmtE(lastP2 * 1.16) +
@@ -572,13 +507,7 @@
     if (!cliente && !restaurante) { flash('Agrega cliente o restaurante'); return; }
     if (lastP1 === 0) { flash('Agrega platillos primero'); return; }
 
-    var platillos = ni('platillos');
-    var bebidas   = ni('bebidas');
-    var mods      = ni('mods');
-
-    var menu = platillos + ' platillos';
-    if (bebidas > 0) menu += ' · ' + bebidas + ' beb.';
-    if (mods    > 0) menu += ' · ' + mods + ' mods.';
+    var menu = menuTexto(leer());
 
     var hoy   = new Date();
     var fecha = hoy.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
